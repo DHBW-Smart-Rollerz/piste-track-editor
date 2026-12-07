@@ -1,0 +1,23 @@
+[project]
+name = "piste"
+version = "0.1.0"
+description = "PISTE – Prozeduraler & Interaktiver STrecken-Editor für die CAuDri-Challenge"
+requires-python = ">=3.11"
+# gleiche Abhängigkeiten wie extern/track-description/requirements.txt (für die Validatoren)
+dependencies = [
+    "PyYAML>=6.0,<7",
+    "jsonschema>=4.18,<5",
+    "referencing>=0.30,<1",
+    "Shapely>=2.0,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["extern"]

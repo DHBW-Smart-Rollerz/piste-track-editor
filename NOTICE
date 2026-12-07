@@ -1,0 +1,9 @@
+PISTE – Prozeduraler & Interaktiver STrecken-Editor
+Studienarbeit an der DHBW Stuttgart (Vinko Mrsic), CAuDri-Challenge
+
+Fremdcode und Herkunft:
+
+- extern/track-description
+  CAuDri/track-description, https://github.com/CAuDri/track-description
+  MIT-Lizenz, Copyright (c) 2026 CAuDri e.V. Als Git-Submodul eingebunden, nicht verändert.
+  Die Tests nutzen dessen examples/minimal_example.yaml direkt aus dem Submodul.
