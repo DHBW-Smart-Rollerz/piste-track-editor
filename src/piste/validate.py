@@ -1,4 +1,4 @@
-"""Eine Streckendatei mit den 3 Validatoren aus track-description prüfen."""
+"""Check a track file with the 3 validators from track-description."""
 
 import os
 import subprocess
@@ -18,14 +18,14 @@ class Result:
 
 
 def run(name: str, path: Path) -> Result:
-    """Einen Validator als eigenen Prozess starten. Bestanden = Exit-Code 0."""
+    """Run one validator as a separate process. Passed = exit code 0."""
     script = TD / "scripts" / f"validate_{name}.py"
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")  # keine __pycache__ im Submodul
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")  # no __pycache__ inside the submodule
     proc = subprocess.run([sys.executable, str(script), str(path)], capture_output=True, text=True, env=env,
                           check=False)
     return Result(passed=proc.returncode == 0, output=(proc.stdout + proc.stderr).strip())
 
 
 def validate(path: Path) -> dict[str, Result]:
-    """Alle 3 Validatoren nacheinander: {"schema": Result, "geometry": Result, "regulations": Result}."""
+    """Run all 3 validators in order: {"schema": Result, "geometry": Result, "regulations": Result}."""
     return {name: run(name, Path(path)) for name in VALIDATORS}

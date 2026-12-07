@@ -14,7 +14,7 @@ Testen in Stufen, jede baut auf der vorherigen auf. Pro Stufe: Befehl und erwart
 
 ## Was die Tests prüfen
 
-- `test_yanniks_minimalbeispiel_schema_und_geometrie_gruen`: Fällt durch, wenn `validate.py` einen Validator falsch
+- `test_minimal_example_passes_schema_and_geometry`: Fällt durch, wenn `validate.py` einen Validator falsch
   aufruft oder Erfolg und Fehlschlag verwechselt (erwartet: schema grün, geometry grün, regulations rot).
-- `test_kaputte_datei_faellt_durch`: Fällt durch, wenn `validate.py` alles als bestanden meldet (z. B. Exit-Code
+- `test_broken_file_fails`: Fällt durch, wenn `validate.py` alles als bestanden meldet (z. B. Exit-Code
   ignoriert).
